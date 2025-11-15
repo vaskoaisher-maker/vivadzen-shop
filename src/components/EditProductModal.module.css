@@ -1,0 +1,89 @@
+/* src/components/EditProductModal.module.css */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(31, 31, 31, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1001; /* Вище за хедер */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.modalContent {
+  position: relative;
+  background: var(--color-light);
+  border-radius: 12px;
+  padding: 0; /* Паддінг буде у .formContainer */
+  width: 90%;
+  max-width: 700px; /* Ширше, ніж контакти */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  max-height: 90vh;
+  
+  display: flex;
+  flex-direction: column; /* Щоб заголовок і форма були один під одним */
+  
+  animation: slideInModal 0.4s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInModal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 0;
+  color: #888;
+  z-index: 10; /* Бути вище за .formContainer */
+}
+.closeButton svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.closeButton:hover {
+  color: var(--color-dark);
+}
+.closeButton:hover svg {
+  transform: rotate(90deg);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0; /* Заголовок не має стискатись */
+}
+
+.formContainer {
+  overflow-y: auto; /* Додаємо скрол тільки для форми */
+  padding: 2rem; /* Паддінг для самої форми */
+  
+  /* Прибираємо скролбар (як ви просили) */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.formContainer::-webkit-scrollbar {
+  display: none;
+}

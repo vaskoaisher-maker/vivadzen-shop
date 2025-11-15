@@ -1,0 +1,106 @@
+/* src/components/ContactsModal.module.css */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(31, 31, 31, 0.6); /* Темне затемнення */
+  backdrop-filter: blur(5px); /* Розмиття фону */
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1001; /* Вище за хедер */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Анімація появи */
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.modalContent {
+  position: relative;
+  background: var(--color-light);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  
+  /* Анімація появи */
+  animation: slideInModal 0.4s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInModal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 0;
+  color: #888;
+}
+.closeButton svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.closeButton:hover {
+  color: var(--color-dark);
+}
+.closeButton:hover svg {
+  /* Анімований хрестик, як ви просили */
+  transform: rotate(90deg);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.infoList {
+  list-style: none;
+  padding: 0;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start; /* Вирівнюємо по верху, якщо текст в 2 рядки */
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.infoIcon {
+  flex-shrink: 0; /* Щоб іконка не стискалась */
+  color: var(--color-green-dark);
+  margin-top: 3px; /* Трохи опускаємо іконку */
+}
+.infoIcon svg {
+  width: 24px;
+  height: 24px;
+  /* Для іконки телефону (fill) */
+  fill: currentColor;
+  /* Для інших (stroke) */
+  stroke: currentColor;
+}
+
+.infoText {
+  /* Текст */
+}

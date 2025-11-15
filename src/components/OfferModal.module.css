@@ -1,0 +1,121 @@
+/* src/components/OfferModal.module.css */
+
+/* === Стилі для вікна === */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(31, 31, 31, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Додаємо padding, щоб вікно не прилипало на моб. */
+  padding: 1rem;
+  
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.modalContent {
+  position: relative;
+  background: var(--color-light);
+  border-radius: 12px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 700px; /* Робимо трохи ширшим для тексту */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  
+  /* Додаємо скрол, якщо текст не влазить */
+  max-height: 90vh;
+  overflow-y: auto;
+  
+  animation: slideInModal 0.4s ease-out;
+
+  /* === КОД, ЯКИЙ ПРИБИРАЄ ПОЛОСКУ СКРОЛУ === */
+  scrollbar-width: none; /* Для Firefox */
+  -ms-overflow-style: none; /* Для Internet Explorer та Edge */
+}
+/* Для Chrome, Safari та Opera */
+.modalContent::-webkit-scrollbar {
+  display: none;
+}
+/* ============================================= */
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInModal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 0;
+  color: #888;
+}
+.closeButton svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.closeButton:hover {
+  color: var(--color-dark);
+}
+.closeButton:hover svg {
+  transform: rotate(90deg);
+}
+
+/* === Стилі для тексту оферти === */
+.offerContent {
+  /* Вміст */
+}
+.title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  color: #555;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1.5rem;
+}
+
+.offerText {
+  text-align: left; /* Юридичний текст МАЄ бути зліва */
+  line-height: 1.7;
+}
+
+.offerText h4 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.offerText p {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}

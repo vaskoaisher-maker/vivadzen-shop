@@ -1,0 +1,113 @@
+/* src/sections/ProductsSection.module.css */
+
+.productSection {
+  padding: 4rem 0;
+}
+
+.collectionTitle {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: var(--color-dark);
+}
+
+/* Якщо фон темний (зелений), робимо заголовок світлим */
+.productSection[style*="aeb8a8"] .collectionTitle {
+  color: var(--color-light);
+}
+
+/* === СТИЛІ КАРУСЕЛІ === */
+
+.carouselWrapper {
+    position: relative;
+    padding: 0 40px; /* Місце для стрілок */
+}
+
+.productGrid {
+    /* Робимо його прокручуваним Flex-контейнером */
+    display: flex;
+    overflow-x: scroll; /* Дозволяємо прокрутку */
+    scroll-snap-type: x mandatory; /* Плавно зупиняємо на картках */
+    gap: 2rem;
+    padding-bottom: 1rem; /* Щоб не різати тінь */
+    
+    /* Приховуємо полосу прокрутки */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.productGrid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Кожен елемент в гнучкому контейнері */
+.productGridItem {
+    flex-shrink: 0; /* Не дозволяємо стискатися */
+    scroll-snap-align: start;
+    
+    /* === Налаштування ширини для DESKTOP (3 елементи) === */
+    width: calc((100% - 4rem) / 3); 
+}
+
+/* === СТИЛІ СТРІЛОК === */
+.arrowButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.arrowButton:hover {
+    background: var(--color-green-dark);
+    color: var(--color-light);
+    border-color: var(--color-green-dark);
+}
+.arrowLeft {
+    left: 0;
+}
+.arrowRight {
+    right: 0;
+}
+
+
+/* === АДАПТИВНІСТЬ === */
+
+/* Планшет (2 елементи) */
+@media (max-width: 1024px) {
+    .productGridItem {
+        width: calc((100% - 2rem) / 2);
+    }
+}
+
+/* Мобільний (1 елемент) */
+@media (max-width: 640px) {
+    .carouselWrapper {
+        padding: 0 10px; /* Зменшуємо паддінг */
+    }
+    .productGrid {
+        gap: 1rem;
+    }
+    .productGridItem {
+        width: 100%; /* Один елемент на всю ширину */
+    }
+    .arrowButton {
+        width: 30px;
+        height: 30px;
+    }
+    .arrowLeft {
+        left: 0;
+    }
+    .arrowRight {
+        right: 0;
+    }
+}

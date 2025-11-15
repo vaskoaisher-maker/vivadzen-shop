@@ -1,0 +1,158 @@
+/* src/components/ProductForm.module.css */
+
+.form {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+.formGroup label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.formGroup input,
+.formGroup textarea,
+.formGroup select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  box-sizing: border-box; /* Важливо */
+}
+.formGroup textarea {
+  resize: vertical;
+}
+
+/* === Стилі для завантажувача файлів === */
+.formGroup input[type="file"] {
+  padding: 0.75rem 1rem;
+}
+.imagePreview {
+  margin-top: 1rem;
+  width: 150px;
+  height: 150px;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.imagePreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* ================================== */
+
+
+.optionsTitle {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.optionRow input[type="text"] {
+  width: 30%;
+}
+.optionRow input[type="number"] {
+  width: 25%;
+}
+.optionRow select {
+  width: 35%;
+}
+.optionRow input,
+.optionRow select {
+  font-size: 0.9rem;
+  padding: 0.75rem 0.75rem;
+}
+
+.removeButton {
+  background: #fce8e6;
+  color: #DC143C;
+  border: none;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.removeButton:hover {
+  background: #f8d0cc;
+}
+
+.addButton {
+  background: #e6f4ea;
+  color: var(--color-green-dark);
+  border: none;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.submitButton {
+  background-color: var(--color-green-dark);
+  color: var(--color-light);
+  border: none;
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+.submitButton:disabled {
+  background-color: #ccc;
+}
+
+.statusMessage {
+  padding: 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-align: center;
+}
+.success {
+  background: #e6f4ea;
+  color: var(--color-green-dark);
+}
+.error {
+  background: #fce8e6;
+  color: #DC143C;
+}
+/* src/components/ProductForm.module.css */
+/* ... інші стилі ... */
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Зменшимо відступ */
+}
+/* Розподіляємо ширину між полями */
+.optionRow input[type="text"],
+.optionRow input[type="number"] {
+  width: 25%;
+}
+.optionRow select {
+  width: 25%;
+}
+
+/* ... інші стилі ... */

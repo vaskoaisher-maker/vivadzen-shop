@@ -1,0 +1,14 @@
+/* src/sections/PlaceholderSection.module.css */
+
+.placeholderSection {
+  padding: 4rem 0;
+  text-align: center;
+}
+.placeholderSection h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+/* Чергуємо фон */
+.offWhite {
+  background-color: #f9f9f9;
+}

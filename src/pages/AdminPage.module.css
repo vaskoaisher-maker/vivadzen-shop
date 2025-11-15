@@ -1,0 +1,104 @@
+/* src/pages/AdminPage.module.css */
+
+.loginContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 2rem;
+  background-color: #f9f9f9; /* Світлий фон для сторінки входу */
+}
+.loginForm {
+  width: 100%;
+  max-width: 400px;
+  padding: 2.5rem;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fdfdfd;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+  text-align: center;
+}
+.loginForm h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.loginForm p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+.loginForm input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  box-sizing: border-box; /* Важливо для 100% ширини */
+}
+.loginForm button {
+  width: 100%;
+  background-color: var(--color-green-dark);
+  color: var(--color-light);
+  border: none;
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.errorMsg {
+  color: #DC143C;
+  font-weight: 700;
+  margin-bottom: 1rem !important;
+}
+
+/* --- Стилі Адмінки --- */
+.adminDashboard {
+  padding: 3rem 0;
+  background-color: #f9f9f9; /* Фон для всієї адмінки */
+  min-height: 100vh;
+}
+.title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.widget {
+  background: #ffffff; /* Білі віджети */
+  border: 1px solid #eee;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+.widgetTitle {
+  font-size: 1.5rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* === Навігація (вкладки) === */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.tabButton {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+}
+.tabButton.active {
+  background: #f9f9f9;
+  border-bottom: 1px solid #f9f9f9; /* "З'єднує" з фоном */
+  color: var(--color-dark);
+}

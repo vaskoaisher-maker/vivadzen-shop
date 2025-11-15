@@ -1,0 +1,58 @@
+/* src/index.css */
+
+/* 1. Імпорт шрифтів з Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+
+/* 'Playfair Display' - наш "ВАУ" шрифт для заголовків
+  'Montserrat' - наш чистий, сучасний шрифт для всього тексту
+*/
+
+/* 2. Плавний скрол */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 3. CSS Змінні (Наша палітра) */
+:root {
+  --color-dark: #1f1f1f; /* Трохи м'якший за чорний */
+  --color-light: #ffffff;
+  --color-text: #333333;
+  --color-green-muted: #aeb8a8; /* Ваш приглушений зелений */
+  --color-green-dark: #4a5c48;  /* Ваш темний зелений для акцентів */
+
+  --font-body: 'Montserrat', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+}
+
+/* 4. Глобальний ресет (для чистого старту) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-light);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--color-green-dark);
+  text-decoration: none;
+}
+
+/* 5. Глобальний клас контейнера */
+/* Він потрібен усім секціям */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}

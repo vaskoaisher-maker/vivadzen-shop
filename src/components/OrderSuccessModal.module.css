@@ -1,0 +1,101 @@
+/* src/components/OrderSuccessModal.module.css */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(31, 31, 31, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1002; /* Вище за CartModal */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.modalContent {
+  position: relative;
+  background: var(--color-light);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  animation: slideInModal 0.4s ease-out;
+}
+
+@keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInModal { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 0;
+  color: #888;
+}
+
+.successBlock {
+    text-align: center;
+}
+
+.iconWrapper {
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--color-green-dark);
+}
+
+.message {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+.summary {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 1.2rem;
+    text-align: left;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+.summary p {
+    margin-bottom: 0.5rem;
+}
+.summary strong {
+    color: var(--color-dark);
+}
+
+.info {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 2rem;
+}
+
+.continueButton {
+    background-color: var(--color-green-dark);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 1rem 2rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.continueButton:hover {
+    background-color: var(--color-dark);
+}

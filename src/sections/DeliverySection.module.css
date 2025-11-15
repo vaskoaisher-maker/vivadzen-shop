@@ -1,0 +1,104 @@
+/* src/sections/DeliverySection.module.css */
+
+.deliverySection {
+  padding: 5rem 0;
+  text-align: center;
+  background-color: #f9f9f9; 
+}
+
+.mainTitle {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.subTitle {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #555; 
+  margin-bottom: 3.5rem;
+}
+
+.grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.gridItem {
+  width: 31%; /* Кожна колонка займає приблизно третину */
+  text-align: center;
+}
+
+.iconWrapper {
+  color: var(--color-dark);
+  margin-bottom: 1.5rem;
+}
+.iconWrapper svg {
+  width: 50px; 
+  height: 50px;
+  stroke-width: 1.5; 
+}
+
+.itemTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.gridItem p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* Стилі для списку в "Оплата" */
+.paymentList {
+  list-style: none;
+  padding: 0;
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555;
+  text-align: left; /* Текст списку зліва */
+  display: inline-block; /* Щоб центровалось всередині колонки */
+}
+
+.paymentList li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 0.5rem;
+}
+
+.paymentList li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-green-dark); 
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* === МЕДІА-ЗАПИТ (МОБІЛЬНИЙ) === */
+@media (max-width: 768px) {
+  .subTitle {
+    margin-bottom: 2rem; /* Трохи менший відступ */
+  }
+  .grid {
+    flex-direction: column; /* Змінюємо горизонтальний flex на вертикальний */
+    gap: 3rem; /* Більша відстань між секціями, щоб їх розділити */
+  }
+  .gridItem {
+    width: 100%; /* Займає всю ширину */
+  }
+  .gridItem:nth-child(2) {
+    /* Додамо трохи більше простору навколо середнього елемента */
+    padding: 1rem 0; 
+  }
+}
